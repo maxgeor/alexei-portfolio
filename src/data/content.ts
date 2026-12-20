@@ -241,12 +241,16 @@ export const recentWorks: Work[] = [
 ];
 
 export const aboutImage = {
-  image: "/works/IMG_9813.jpg",
-  width: 4032,
-  height: 3024,
+  image: "/works/about-studio.jpg",
+  width: 1024,
+  height: 841,
   alt: {
-    en: "Painting documentation — Alexei Kolakis-Landon",
-    fr: "Documentation de peinture — Alexei Kolakis-Landon",
+    en: "Alexei Kolakis-Landon in the studio",
+    fr: "Alexei Kolakis-Landon dans l'atelier",
+  },
+  credit: {
+    en: "Photo by Andrew Willis",
+    fr: "Photographie : Andrew Willis",
   },
 } as const;
 
@@ -273,27 +277,107 @@ export const contactCopy = {
   },
 } as const;
 
-export const exhibition = {
-  image: "/works/exhibition.jpg",
-  width: 1024,
-  height: 682,
-  alt: {
-    en: "Partial exhibition view of Ceremony, 2026 — duo exhibition with Tomas Dessureault, Montreal",
-    fr: "Vue partielle de l'exposition Ceremony, 2026 — exposition duo avec Tomas Dessureault, Montréal",
-  },
-  caption: {
-    en: {
-      before: "Partial exhibition view of ",
-      emphasis: "Ceremony",
-      after: ", 2026. Duo exhibition with Tomas Dessureault. Montreal, QC.",
+export const exhibitionSections = [
+  {
+    title: {
+      en: "TRUXX",
+      fr: "TRUXX",
     },
-    fr: {
-      before: "Vue partielle de l'exposition ",
-      emphasis: "Ceremony",
-      after: ", 2026. Exposition duo avec Tomas Dessureault. Montréal, QC.",
+    introduction: {
+      en: "Group exhibition at Espace Transmission, Montréal, 2026.",
+      fr: "Exposition de groupe à Espace Transmission, Montréal, 2026.",
     },
+    curator: {
+      en: "Curated by Dustin Ariel Segura Suarez.",
+      fr: "Commissariat : Dustin Ariel Segura Suarez.",
+    },
+    images: [
+      {
+        image: "/works/exhibition-installation.jpeg",
+        width: 1280,
+        height: 853,
+        alt: {
+          en: "Installation view, TRUXX, Espace Transmission, Montréal, 2026",
+          fr: "Vue d'installation, TRUXX, Espace Transmission, Montréal, 2026",
+        },
+        caption: {
+          en: {
+            before: "Installation view, ",
+            emphasis: "Ceremony",
+            middle: ", 2026 (top), ",
+            emphasis2: "And finally the wind takes him",
+            after: ", 2026 (bottom). Photo by Antoine Vogler.",
+          },
+          fr: {
+            before: "Vue d'installation, ",
+            emphasis: "Ceremony",
+            middle: ", 2026 (haut), ",
+            emphasis2: "Et finalement le vent l'emporte",
+            after: ", 2026 (bas). Photo : Antoine Vogler.",
+          },
+        },
+      },
+      {
+        image: "/works/exhibition-img-2901.jpg",
+        width: 4023,
+        height: 5379,
+        alt: {
+          en: "Installation view, TRUXX, Espace Transmission, Montréal, 2026",
+          fr: "Vue d'installation, TRUXX, Espace Transmission, Montréal, 2026",
+        },
+        caption: {
+          en: {
+            before: "Installation view, ",
+            emphasis: "Ceremony",
+            middle: ", 2026 (top), ",
+            emphasis2: "And finally the wind takes him",
+            after: ", 2026 (bottom). Photo by Antoine Vogler.",
+          },
+          fr: {
+            before: "Vue d'installation, ",
+            emphasis: "Ceremony",
+            middle: ", 2026 (haut), ",
+            emphasis2: "Et finalement le vent l'emporte",
+            after: ", 2026 (bas). Photo : Antoine Vogler.",
+          },
+        },
+      },
+    ],
   },
-} as const;
+  {
+    title: {
+      en: "Ceremony",
+      fr: "Ceremony",
+    },
+    introduction: {
+      en: "Duo exhibition with Tomas Dessureault. Montreal, 2026.",
+      fr: "Exposition duo avec Tomas Dessureault. Montréal, 2026.",
+    },
+    images: [
+      {
+        image: "/works/exhibition.jpg",
+        width: 1024,
+        height: 682,
+        alt: {
+          en: "Partial exhibition view of Ceremony, 2026 — duo exhibition with Tomas Dessureault, Montreal",
+          fr: "Vue partielle de l'exposition Ceremony, 2026 — exposition duo avec Tomas Dessureault, Montréal",
+        },
+        caption: {
+          en: {
+            before: "Partial exhibition view, ",
+            emphasis: "Bruised",
+            after: ", 2026.",
+          },
+          fr: {
+            before: "Vue partielle de l'exposition ",
+            emphasis: "Bruised",
+            after: ", 2026.",
+          },
+        },
+      },
+    ],
+  },
+] as const;
 
 export type PressQuoteItem = {
   type: "quote";

@@ -1,7 +1,7 @@
 "use client";
 
 import { ResponsivePicture } from "@/components/ResponsivePicture";
-import { exhibition } from "@/data/content";
+import { exhibitionSections } from "@/data/content";
 import { useLanguage } from "@/components/LanguageProvider";
 import {
   CONTENT_COLUMN_SIZES,
@@ -9,48 +9,123 @@ import {
   IMAGE_QUALITY_MOBILE,
 } from "@/lib/image-presets";
 
-export function ExhibitionContent() {
+type ExhibitionSection = (typeof exhibitionSections)[number];
+type ExhibitionImage = ExhibitionSection["images"][number];
+
+const exhibitionItemContentClassName = "max-w-[75ch] space-y-5";
+
+function ExhibitionDivider() {
+  return (
+    <hr
+      className="m-0 w-full border-0 border-t border-black"
+      aria-hidden
+    />
+  );
+}
+
+function SectionDetails({ section }: { section: ExhibitionSection }) {
+  const { lang } = useLanguage();
+  const curator = "curator" in section ? section.curator : undefined;
+
+  return (
+    <>
+      <div
+        lang="en"
+        className={lang === "en" ? "space-y-5" : "hidden"}
+        hidden={lang !== "en"}
+      >
+        <p className="m-0">{section.introduction.en}</p>
+        {curator ? <p className="m-0">{curator.en}</p> : null}
+      </div>
+      <div
+        lang="fr"
+        className={lang === "fr" ? "space-y-5" : "hidden"}
+        hidden={lang !== "fr"}
+      >
+        <p className="m-0">{section.introduction.fr}</p>
+        {curator ? <p className="m-0">{curator.fr}</p> : null}
+      </div>
+    </>
+  );
+}
+
+function ItemCaption({ caption }: { caption: ExhibitionImage["caption"] }) {
   const { lang } = useLanguage();
 
   return (
     <>
-      <ResponsivePicture
-        alt={exhibition.alt[lang]}
-        className="mb-[6px] block w-full"
-        preload
-        mobile={{
-          src: exhibition.image,
-          width: exhibition.width,
-          height: exhibition.height,
-          quality: IMAGE_QUALITY_MOBILE,
-          sizes: CONTENT_COLUMN_SIZES,
-        }}
-        desktop={{
-          src: exhibition.image,
-          width: exhibition.width,
-          height: exhibition.height,
-          quality: IMAGE_QUALITY_DESKTOP,
-          sizes: CONTENT_COLUMN_SIZES,
-        }}
-      />
       <p
         lang="en"
-        className={lang === "en" ? undefined : "hidden"}
+        className={`m-0 max-w-[75ch] ${lang === "en" ? "" : "hidden"}`}
         hidden={lang !== "en"}
       >
-        {exhibition.caption.en.before}
-        <em>{exhibition.caption.en.emphasis}</em>
-        {exhibition.caption.en.after}
+        {caption.en.before}
+        <em>{caption.en.emphasis}</em>
+        {"middle" in caption.en ? caption.en.middle : null}
+        {"emphasis2" in caption.en ? <em>{caption.en.emphasis2}</em> : null}
+        {caption.en.after}
       </p>
       <p
         lang="fr"
-        className={lang === "fr" ? undefined : "hidden"}
+        className={`m-0 max-w-[75ch] ${lang === "fr" ? "" : "hidden"}`}
         hidden={lang !== "fr"}
       >
-        {exhibition.caption.fr.before}
-        <em>{exhibition.caption.fr.emphasis}</em>
-        {exhibition.caption.fr.after}
+        {caption.fr.before}
+        <em>{caption.fr.emphasis}</em>
+        {"middle" in caption.fr ? caption.fr.middle : null}
+        {"emphasis2" in caption.fr ? <em>{caption.fr.emphasis2}</em> : null}
+        {caption.fr.after}
       </p>
     </>
+  );
+}
+
+export function ExhibitionContent() {
+  const { lang } = useLanguage();
+
+  return (
+    <div className="flex flex-col gap-6">
+      {exhibitionSections.map((section) => (
+        <section key={section.title.en} className="space-y-5">
+          <div>
+            <ExhibitionDivider />
+            <div className={exhibitionItemContentClassName}>
+              <p className="m-0">{section.title[lang]}</p>
+              <SectionDetails section={section} />
+            </div>
+          </div>
+          <div className="flex flex-col gap-[24px]">
+            {section.images.map((item, index) => (
+              <figure key={item.image} className="m-0">
+                <ResponsivePicture
+                  alt={item.alt[lang]}
+                  className="mb-[4px] block w-full"
+                  preload={
+                    section === exhibitionSections[0] && index === 0
+                  }
+                  mobile={{
+                    src: item.image,
+                    width: item.width,
+                    height: item.height,
+                    quality: IMAGE_QUALITY_MOBILE,
+                    sizes: CONTENT_COLUMN_SIZES,
+                  }}
+                  desktop={{
+                    src: item.image,
+                    width: item.width,
+                    height: item.height,
+                    quality: IMAGE_QUALITY_DESKTOP,
+                    sizes: CONTENT_COLUMN_SIZES,
+                  }}
+                />
+                <figcaption className="m-0">
+                  <ItemCaption caption={item.caption} />
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }

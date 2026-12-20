@@ -43,7 +43,7 @@ export const pageDescriptions = {
   works:
     "Alexei Kolakis-Landon — recent paintings in acrylic, ink, and graphite on canvas and copper.",
   exhibitions:
-    "Alexei Kolakis-Landon — exhibition views of Ceremony (2026), duo exhibition with Tomas Dessureault in Montreal, QC.",
+    "Alexei Kolakis-Landon — installation views from TRUXX, group exhibition at Espace Transmission, Montréal, 2026.",
   about: "Alexei Kolakis-Landon — Montreal painter biography and artistic practice.",
   contact:
     "Contact Alexei Kolakis-Landon — email and Instagram for inquiries and studio correspondence.",

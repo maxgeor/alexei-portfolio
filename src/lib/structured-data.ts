@@ -1,4 +1,9 @@
-import { aboutCopy, exhibition, pressItems, recentWorks } from "@/data/content";
+import {
+  aboutCopy,
+  exhibitionSections,
+  pressItems,
+  recentWorks,
+} from "@/data/content";
 import { absoluteUrl, pageDescriptions, siteConfig } from "@/lib/site";
 
 export function personJsonLd() {
@@ -110,32 +115,42 @@ export function contactPageJsonLd() {
 }
 
 export function exhibitionJsonLd() {
-  const caption = exhibition.caption.en;
-  return {
-    "@context": "https://schema.org",
-    "@type": "ExhibitionEvent",
-    name: `Ceremony — ${siteConfig.name}`,
-    alternateName: "Ceremony",
-    startDate: "2026",
-    description: `${siteConfig.name}. ${caption.before}${caption.emphasis}${caption.after}`,
-    image: absoluteUrl(exhibition.image),
-    location: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Montreal",
-        addressRegion: "QC",
-        addressCountry: "CA",
-      },
+  const montreal = {
+    "@type": "Place" as const,
+    address: {
+      "@type": "PostalAddress" as const,
+      addressLocality: "Montreal",
+      addressRegion: "QC",
+      addressCountry: "CA",
     },
-    performer: [
-      { "@id": absoluteUrl("/#person") },
-      {
-        "@type": "Person",
-        name: "Tomas Dessureault",
-      },
-    ],
   };
+
+  return exhibitionSections.map((section) => {
+    const curator = "curator" in section ? section.curator.en : "";
+    const description = [siteConfig.name, section.introduction.en, curator]
+      .filter(Boolean)
+      .join(". ");
+
+    const performers =
+      section.title.en === "Ceremony"
+        ? [
+            { "@id": absoluteUrl("/#person") },
+            { "@type": "Person" as const, name: "Tomas Dessureault" },
+          ]
+        : { "@id": absoluteUrl("/#person") };
+
+    return {
+      "@context": "https://schema.org",
+      "@type": "ExhibitionEvent",
+      name: `${section.title.en} — ${siteConfig.name}`,
+      alternateName: section.title.en,
+      startDate: "2026",
+      description,
+      image: section.images.map((item) => absoluteUrl(item.image)),
+      location: montreal,
+      performer: performers,
+    };
+  });
 }
 
 export function pressJsonLd() {

@@ -37,7 +37,7 @@ export function AboutContent() {
 
       <ResponsivePicture
         alt={aboutImage.alt[lang]}
-        className="block h-auto w-full pt-[4px]"
+        className="mb-[4px] block h-auto w-full pt-[4px]"
         mobile={{
           src: aboutImage.image,
           width: aboutImage.width,
@@ -53,6 +53,20 @@ export function AboutContent() {
           sizes: CONTENT_COLUMN_SIZES,
         }}
       />
+      <p
+        lang="en"
+        className={`m-0 max-w-[75ch] ${lang === "en" ? "" : "hidden"}`}
+        hidden={lang !== "en"}
+      >
+        {aboutImage.credit.en}
+      </p>
+      <p
+        lang="fr"
+        className={`m-0 max-w-[75ch] ${lang === "fr" ? "" : "hidden"}`}
+        hidden={lang !== "fr"}
+      >
+        {aboutImage.credit.fr}
+      </p>
     </>
   );
 }

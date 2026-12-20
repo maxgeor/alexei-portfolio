@@ -1,5 +1,5 @@
 import { getImageProps } from "next/image";
-import { exhibition, homeImage } from "@/data/content";
+import { exhibitionSections, homeImage } from "@/data/content";
 import {
   CONTENT_COLUMN_SIZES,
   IMAGE_QUALITY_DESKTOP,
@@ -45,19 +45,20 @@ export function exhibitionPreloadLinks(): {
   mobile: PreloadLink;
   desktop: PreloadLink;
 } {
+  const lead = exhibitionSections[0].images[0];
   return {
     mobile: preloadFromImageProps({
-      src: exhibition.image,
-      width: exhibition.width,
-      height: exhibition.height,
+      src: lead.image,
+      width: lead.width,
+      height: lead.height,
       quality: IMAGE_QUALITY_MOBILE,
       sizes: CONTENT_COLUMN_SIZES,
       alt: "",
     }),
     desktop: preloadFromImageProps({
-      src: exhibition.image,
-      width: exhibition.width,
-      height: exhibition.height,
+      src: lead.image,
+      width: lead.width,
+      height: lead.height,
       quality: IMAGE_QUALITY_DESKTOP,
       sizes: CONTENT_COLUMN_SIZES,
       alt: "",

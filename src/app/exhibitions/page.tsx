@@ -29,7 +29,7 @@ export default function ExhibitionsPage() {
   const exhibitionPreload = exhibitionPreloadLinks();
 
   return (
-    <main className="site-shell pb-[20px]">
+    <main className="site-shell pb-[20px] text-pretty">
       <link
         rel="preload"
         as="image"
