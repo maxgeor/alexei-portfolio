@@ -69,6 +69,11 @@ const materialCopper = {
   fr: "Acrylique sur cuivre",
 } as const;
 
+const materialAcrylicCanvas = {
+  en: "Acrylic on canvas",
+  fr: "Acrylique sur toile",
+} as const;
+
 const materialAcrylicPaper = {
   en: "Acrylic on paper",
   fr: "Acrylique sur papier",
@@ -144,6 +149,21 @@ export const recentWorks: Work[] = [
     year: "2026",
     material: materialAcrylicPaper,
     size: { en: "11 × 9 inches", fr: "11 × 9 pouces" },
+  },
+  {
+    image: "/works/untitled-canvas-2026.jpg",
+    width: 1024,
+    height: 768,
+    lightbox: {
+      image: "/works/untitled-canvas-2026-full.jpg",
+      width: 1800,
+      height: 1350,
+    },
+    alt: "Untitled, 2026 — acrylic on canvas by Alexei Kolakis-Landon",
+    title: "Untitled",
+    year: "2026",
+    material: materialAcrylicCanvas,
+    size: { en: "13 × 9 inches", fr: "13 × 9 pouces" },
   },
   {
     image: "/works/IMG_2083.png",
@@ -366,12 +386,12 @@ export const exhibitionSections = [
           en: {
             before: "Partial exhibition view, ",
             emphasis: "Bruised",
-            after: ", 2026.",
+            after: ", 2025.",
           },
           fr: {
             before: "Vue partielle de l'exposition ",
             emphasis: "Bruised",
-            after: ", 2026.",
+            after: ", 2025.",
           },
         },
       },
