@@ -154,48 +154,51 @@ export function exhibitionJsonLd() {
 }
 
 export function pressJsonLd() {
-  const ceremony = pressItems.find((item) => item.type === "quote");
-  const niche = pressItems.find((item) => item.type === "link");
+  return pressItems.map((item) => {
+    if (item.type === "link") {
+      return {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: item.title.en,
+        url: item.url,
+        datePublished: item.datePublished,
+        image: absoluteUrl(item.image),
+        author: {
+          "@type": "Person",
+          name: item.author,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: item.publication,
+        },
+        about: { "@id": absoluteUrl("/#person") },
+        description: `${item.publication} — ${item.title.en}`,
+        inLanguage: "en",
+      };
+    }
 
-  const graph: Record<string, unknown>[] = [];
-
-  if (ceremony && ceremony.type === "quote") {
-    graph.push({
+    return {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: `${siteConfig.name} — Ceremony accompanying text`,
+      headline: item.url
+        ? item.intro.en.emphasis
+        : `${siteConfig.name} — Ceremony accompanying text`,
+      url: item.url,
+      datePublished: item.datePublished,
       author: {
         "@type": "Person",
-        name: "Thomas Antoine-Girard",
+        name: item.author ?? "Thomas Antoine-Girard",
       },
+      publisher: item.publication
+        ? {
+            "@type": "Organization",
+            name: item.publication,
+          }
+        : undefined,
       about: { "@id": absoluteUrl("/#person") },
-      description: `${ceremony.intro.en.before}${ceremony.intro.en.emphasis}${ceremony.intro.en.after}`,
-      text: ceremony.quoteEn,
+      description: `${item.intro.en.before}${item.intro.en.emphasis}${item.intro.en.after}`,
+      text: item.quoteEn,
       inLanguage: "en",
-    });
-  }
-
-  if (niche && niche.type === "link") {
-    graph.push({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: niche.title.en,
-      url: niche.url,
-      datePublished: niche.datePublished,
-      image: absoluteUrl(niche.image),
-      author: {
-        "@type": "Person",
-        name: niche.author,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: niche.publication,
-      },
-      about: { "@id": absoluteUrl("/#person") },
-      description: `${niche.publication} — ${niche.title.en}`,
-      inLanguage: "en",
-    });
-  }
-
-  return graph;
+    };
+  });
 }

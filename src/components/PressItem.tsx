@@ -55,45 +55,96 @@ function QuoteText({
 function PressQuoteItem({ item }: { item: PressQuoteItem }) {
   const { lang } = useLanguage();
   const [quoteLang, setQuoteLang] = useState<QuoteLang>("fr");
+  const showSwitcher = item.quoteSwitcher !== false;
+  const activeQuoteLang = showSwitcher ? quoteLang : lang;
   const intro = item.intro[lang];
 
   return (
     <li>
       <div className="site-shell">
         <PressDivider />
-        <div className={pressItemContentClassName}>
-          <p className="max-w-[75ch]">
-            {intro.before}
-            <em>{intro.emphasis}</em>
-            {intro.after}
-          </p>
-          <div className="flex flex-col gap-5">
-            <p>
-              <button
-                type="button"
-                onClick={() => setQuoteLang("en")}
-                className={`cursor-pointer bg-transparent p-0 ${
-                  quoteLang === "en" ? "opacity-100" : "opacity-50"
-                }`}
-              >
-                EN
-              </button>
-              <span className="opacity-50">/</span>
-              <button
-                type="button"
-                onClick={() => setQuoteLang("fr")}
-                className={`cursor-pointer bg-transparent p-0 ${
-                  quoteLang === "fr" ? "opacity-100" : "opacity-50"
-                }`}
-              >
-                FR
-              </button>
-            </p>
-            <blockquote className="m-0 border-0 p-0">
-              <QuoteText text={item.quoteFr} lang="fr" quoteLang={quoteLang} />
-              <QuoteText text={item.quoteEn} lang="en" quoteLang={quoteLang} />
+        {item.publication || item.title ? (
+          <p className="m-0 max-w-[75ch]">{item.publication ?? item.title}</p>
+        ) : null}
+        <div className={`${pressItemContentClassName} pt-[20px]`}>
+          {item.url ? (
+            <blockquote className="mt-0 mr-0 mb-[20px] ml-0 border-0 p-0">
+              <QuoteText
+                text={item.quoteFr}
+                lang="fr"
+                quoteLang={activeQuoteLang}
+              />
+              <QuoteText
+                text={item.quoteEn}
+                lang="en"
+                quoteLang={activeQuoteLang}
+              />
             </blockquote>
+          ) : null}
+          <div className="max-w-[75ch] space-y-0 leading-[20px]">
+            <p className="m-0">
+              {intro.before}
+              {item.url ? (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="press-link"
+                >
+                  <span className="press-link__title">{intro.emphasis}</span>
+                  <ArrowTopRightIcon
+                    className="ml-0.5 inline-block size-[calc(1em-2px)] align-middle"
+                    aria-hidden
+                  />
+                </a>
+              ) : (
+                <em>{intro.emphasis}</em>
+              )}
+              {intro.after}
+            </p>
+            {item.url && item.author ? (
+              <p className="m-0">{item.author}</p>
+            ) : null}
           </div>
+          {item.url ? null : (
+            <div className="flex flex-col gap-5">
+              {showSwitcher ? (
+                <p>
+                  <button
+                    type="button"
+                    onClick={() => setQuoteLang("en")}
+                    className={`cursor-pointer bg-transparent p-0 ${
+                      quoteLang === "en" ? "opacity-100" : "opacity-50"
+                    }`}
+                  >
+                    EN
+                  </button>
+                  <span className="opacity-50">/</span>
+                  <button
+                    type="button"
+                    onClick={() => setQuoteLang("fr")}
+                    className={`cursor-pointer bg-transparent p-0 ${
+                      quoteLang === "fr" ? "opacity-100" : "opacity-50"
+                    }`}
+                  >
+                    FR
+                  </button>
+                </p>
+              ) : null}
+              <blockquote className="m-0 border-0 p-0">
+                <QuoteText
+                  text={item.quoteFr}
+                  lang="fr"
+                  quoteLang={activeQuoteLang}
+                />
+                <QuoteText
+                  text={item.quoteEn}
+                  lang="en"
+                  quoteLang={activeQuoteLang}
+                />
+              </blockquote>
+            </div>
+          )}
         </div>
       </div>
     </li>
@@ -108,12 +159,13 @@ function PressLinkItemComponent({ item }: { item: PressLinkItem }) {
       <div className="site-shell">
         <PressDivider />
         <a
-          className="press-link group flex max-w-[75ch] cursor-pointer flex-col gap-[6px] pt-[4px] no-underline"
+          className="press-link group flex max-w-[75ch] cursor-pointer flex-col no-underline"
           href={item.url}
           target="_blank"
           rel="noopener noreferrer"
         >
-          <div className="max-w-[33ch] leading-[0]">
+          <p className="m-0 max-w-[75ch]">{item.publication}</p>
+          <div className="mt-[20px] max-w-[33ch] leading-[0]">
             <Image
               src={item.image}
               alt={item.alt[lang]}
@@ -124,7 +176,7 @@ function PressLinkItemComponent({ item }: { item: PressLinkItem }) {
               quality={IMAGE_QUALITY_MOBILE}
             />
           </div>
-          <div className="max-w-[75ch] space-y-0 leading-[20px]">
+          <div className="mt-[6px] max-w-[75ch] space-y-0 leading-[20px]">
             <p className="m-0">
               <span className="press-link__title">{item.title[lang]}</span>
               <ArrowTopRightIcon
@@ -132,9 +184,7 @@ function PressLinkItemComponent({ item }: { item: PressLinkItem }) {
                 aria-hidden
               />
             </p>
-            <p className="press-link__meta m-0">
-              {item.publication}, {item.author}
-            </p>
+            <p className="press-link__meta m-0">{item.author}</p>
           </div>
         </a>
       </div>

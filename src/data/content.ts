@@ -407,6 +407,12 @@ export type PressQuoteItem = {
   };
   quoteEn: string;
   quoteFr: string;
+  quoteSwitcher?: boolean;
+  url?: string;
+  title?: string;
+  publication?: string;
+  author?: string;
+  datePublished?: string;
 };
 
 export type PressLinkItem = {
@@ -426,6 +432,30 @@ export type PressItem = PressQuoteItem | PressLinkItem;
 
 export const pressItems: PressItem[] = [
   {
+    type: "quote",
+    intro: {
+      en: {
+        before: "",
+        emphasis: "State of the Art: Montreal’s creative scenes in review",
+        after: "",
+      },
+      fr: {
+        before: "",
+        emphasis: "State of the Art: Montreal’s creative scenes in review",
+        after: "",
+      },
+    },
+    quoteEn:
+      "Scrappy to a fault, the visual artists Tomas Dessureault and Alexei Kolakis-Landon, independent of any gallery support, mounted bar none the most exciting and of-the-moment vernissage of 2026. Held at a disused and labyrinthine loft space at 6595 St. Urbain on 4 June, this pair managed to manifest a kind of living Backrooms vibe in which paintings played the title roles. The complimentary visceral subject matter of these young artists’ works, and their tandem non-stop work ethic, make Dessureault and Kolakis-Landon the artists to watch in 2027.",
+    quoteFr:
+      "Sans compromis jusqu’à l’excès, les artistes visuels Tomas Dessureault et Alexei Kolakis-Landon, sans le soutien d’aucune galerie, ont monté sans conteste le vernissage le plus excitant et le plus actuel de 2026. Présenté dans un loft désaffecté et labyrinthique au 6595, rue Saint-Urbain le 4 juin, ce duo a réussi à manifester une sorte d’ambiance Backrooms vivante dans laquelle les peintures jouaient les rôles principaux. Les sujets viscéraux complémentaires des œuvres de ces jeunes artistes, et leur éthique de travail tandem sans relâche, font de Dessureault et Kolakis-Landon les artistes à suivre en 2027.",
+    quoteSwitcher: false,
+    url: "https://nichemtl.com/2026/12/20/state-of-the-art-montreals-creative-scenes-in-review/",
+    publication: "NicheMTL",
+    author: "Ryan Alexander Diduck",
+    datePublished: "2026-12-20",
+  },
+  {
     type: "link",
     image: "/press/niche-there-will-be-blood.jpg",
     width: 1200,
@@ -434,7 +464,7 @@ export const pressItems: PressItem[] = [
       en: "Studio view — Alexei Kolakis-Landon, photographed for Niche MTL",
       fr: "Vue d'atelier — Alexei Kolakis-Landon, photographié pour Niche MTL",
     },
-    publication: "Niche MTL",
+    publication: "NicheMTL",
     author: "Ryan Alexander Diduck",
     title: {
       en: "There Will Be Blood: in conversation with Alexei Kolakis-Landon",
@@ -445,6 +475,7 @@ export const pressItems: PressItem[] = [
   },
   {
     type: "quote",
+    title: "Ceremony",
     intro: {
       en: {
         before: "From the accompanying text for ",
