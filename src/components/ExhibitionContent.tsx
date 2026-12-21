@@ -11,6 +11,7 @@ import {
 
 type ExhibitionSection = (typeof exhibitionSections)[number];
 type ExhibitionImage = ExhibitionSection["images"][number];
+type ExhibitionCaption = Extract<ExhibitionImage, { caption: unknown }>["caption"];
 
 const exhibitionItemContentClassName = "max-w-[75ch] space-y-5";
 
@@ -49,7 +50,7 @@ function SectionDetails({ section }: { section: ExhibitionSection }) {
   );
 }
 
-function ItemCaption({ caption }: { caption: ExhibitionImage["caption"] }) {
+function ItemCaption({ caption }: { caption: ExhibitionCaption }) {
   const { lang } = useLanguage();
 
   return (
@@ -99,7 +100,9 @@ export function ExhibitionContent() {
               <figure key={item.image} className="m-0">
                 <ResponsivePicture
                   alt={item.alt[lang]}
-                  className="mb-[4px] block w-full"
+                  className={
+                    "caption" in item ? "mb-[4px] block w-full" : "block w-full"
+                  }
                   preload={
                     section === exhibitionSections[0] && index === 0
                   }
@@ -118,9 +121,11 @@ export function ExhibitionContent() {
                     sizes: CONTENT_COLUMN_SIZES,
                   }}
                 />
-                <figcaption className="m-0">
-                  <ItemCaption caption={item.caption} />
-                </figcaption>
+                {"caption" in item ? (
+                  <figcaption className="m-0">
+                    <ItemCaption caption={item.caption} />
+                  </figcaption>
+                ) : null}
               </figure>
             ))}
           </div>

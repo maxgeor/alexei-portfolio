@@ -322,14 +322,14 @@ export const exhibitionSections = [
         },
         caption: {
           en: {
-            before: "Installation view, ",
+            before: "",
             emphasis: "Ceremony",
             middle: ", 2026 (top), ",
             emphasis2: "And finally the wind takes him",
             after: ", 2026 (bottom). Photo by Antoine Vogler.",
           },
           fr: {
-            before: "Vue d'installation, ",
+            before: "",
             emphasis: "Ceremony",
             middle: ", 2026 (haut), ",
             emphasis2: "Et finalement le vent l'emporte",
@@ -344,22 +344,6 @@ export const exhibitionSections = [
         alt: {
           en: "Installation view, TRUXX, Espace Transmission, Montréal, 2026",
           fr: "Vue d'installation, TRUXX, Espace Transmission, Montréal, 2026",
-        },
-        caption: {
-          en: {
-            before: "Installation view, ",
-            emphasis: "Ceremony",
-            middle: ", 2026 (top), ",
-            emphasis2: "And finally the wind takes him",
-            after: ", 2026 (bottom). Photo by Antoine Vogler.",
-          },
-          fr: {
-            before: "Vue d'installation, ",
-            emphasis: "Ceremony",
-            middle: ", 2026 (haut), ",
-            emphasis2: "Et finalement le vent l'emporte",
-            after: ", 2026 (bas). Photo : Antoine Vogler.",
-          },
         },
       },
     ],
