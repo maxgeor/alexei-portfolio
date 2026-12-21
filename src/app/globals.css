@@ -45,6 +45,7 @@ a.press-link:hover {
   text-decoration: none;
 }
 
+a.press-link .press-link__title,
 a.press-link:hover .press-link__title {
   text-decoration: underline;
 }

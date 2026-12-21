@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowTopRightIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
 import { useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -64,7 +63,9 @@ function PressQuoteItem({ item }: { item: PressQuoteItem }) {
       <div className="site-shell">
         <PressDivider />
         {item.publication || item.title ? (
-          <p className="m-0 max-w-[75ch]">{item.publication ?? item.title}</p>
+          <p className="m-0 max-w-[75ch]">
+            {item.publication ?? item.title}
+          </p>
         ) : null}
         <div className={`${pressItemContentClassName} pt-[20px]`}>
           {item.url ? (
@@ -92,10 +93,6 @@ function PressQuoteItem({ item }: { item: PressQuoteItem }) {
                   className="press-link"
                 >
                   <span className="press-link__title">{intro.emphasis}</span>
-                  <ArrowTopRightIcon
-                    className="ml-0.5 inline-block size-[calc(1em-2px)] align-middle"
-                    aria-hidden
-                  />
                 </a>
               ) : (
                 <em>{intro.emphasis}</em>
@@ -164,7 +161,9 @@ function PressLinkItemComponent({ item }: { item: PressLinkItem }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <p className="m-0 max-w-[75ch]">{item.publication}</p>
+          <p className="m-0 max-w-[75ch]">
+            {item.publication}
+          </p>
           <div className="mt-[20px] max-w-[33ch] leading-[0]">
             <Image
               src={item.image}
@@ -179,10 +178,6 @@ function PressLinkItemComponent({ item }: { item: PressLinkItem }) {
           <div className="mt-[6px] max-w-[75ch] space-y-0 leading-[20px]">
             <p className="m-0">
               <span className="press-link__title">{item.title[lang]}</span>
-              <ArrowTopRightIcon
-                className="ml-0.5 inline-block size-[calc(1em-2px)] align-middle"
-                aria-hidden
-              />
             </p>
             <p className="press-link__meta m-0">{item.author}</p>
           </div>
