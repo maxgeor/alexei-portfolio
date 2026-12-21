@@ -32,19 +32,23 @@ function SectionDetails({ section }: { section: ExhibitionSection }) {
     <>
       <div
         lang="en"
-        className={lang === "en" ? "space-y-5" : "hidden"}
+        className={lang === "en" ? "" : "hidden"}
         hidden={lang !== "en"}
       >
-        <p className="m-0">{section.introduction.en}</p>
-        {curator ? <p className="m-0">{curator.en}</p> : null}
+        <p className="m-0">
+          {section.introduction.en}
+          {curator ? ` ${curator.en}` : null}
+        </p>
       </div>
       <div
         lang="fr"
-        className={lang === "fr" ? "space-y-5" : "hidden"}
+        className={lang === "fr" ? "" : "hidden"}
         hidden={lang !== "fr"}
       >
-        <p className="m-0">{section.introduction.fr}</p>
-        {curator ? <p className="m-0">{curator.fr}</p> : null}
+        <p className="m-0">
+          {section.introduction.fr}
+          {curator ? ` ${curator.fr}` : null}
+        </p>
       </div>
     </>
   );
