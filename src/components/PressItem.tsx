@@ -1,13 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { PressItem as PressItemData, PressLinkItem, PressQuoteItem } from "@/data/content";
-import {
-  IMAGE_QUALITY_MOBILE,
-  PRESS_IMAGE_SIZES,
-} from "@/lib/image-presets";
+import { PRESS_IMAGE_SIZES } from "@/lib/image-presets";
+import { pressPicture } from "@/lib/sized-image";
 
 type QuoteLang = "en" | "fr";
 
@@ -165,14 +162,17 @@ function PressLinkItemComponent({ item }: { item: PressLinkItem }) {
             {item.publication}
           </p>
           <div className="mt-[20px] max-w-[33ch] leading-[0]">
-            <Image
-              src={item.image}
-              alt={item.alt[lang]}
-              className="block h-auto w-full"
-              width={item.width}
-              height={item.height}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={pressPicture(item.image).src}
+              srcSet={pressPicture(item.image).srcSet}
               sizes={PRESS_IMAGE_SIZES}
-              quality={IMAGE_QUALITY_MOBILE}
+              alt={item.alt[lang]}
+              width={pressPicture(item.image).width}
+              height={pressPicture(item.image).height}
+              className="block h-auto w-full"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div className="mt-[6px] max-w-[75ch] space-y-0 leading-[20px]">

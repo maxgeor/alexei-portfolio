@@ -33,17 +33,9 @@ export default function ExhibitionsPage() {
       <link
         rel="preload"
         as="image"
-        href={exhibitionPreload.mobile.href}
-        imageSrcSet={exhibitionPreload.mobile.srcSet}
-        media="(max-width: 47.99rem)"
-        fetchPriority="high"
-      />
-      <link
-        rel="preload"
-        as="image"
-        href={exhibitionPreload.desktop.href}
-        imageSrcSet={exhibitionPreload.desktop.srcSet}
-        media="(min-width: 48rem)"
+        href={exhibitionPreload.src}
+        imageSrcSet={exhibitionPreload.srcSet}
+        imageSizes="(max-width: 48rem) calc(100vw - 40px), 728px"
         fetchPriority="high"
       />
       <JsonLd data={exhibitionJsonLd()} />

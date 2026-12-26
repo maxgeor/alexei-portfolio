@@ -1,48 +1,47 @@
-"use client";
-
-import { getImageProps, type ImageProps } from "next/image";
-import { DESKTOP_BREAKPOINT } from "@/lib/image-presets";
-
-type PictureSource = Pick<
-  ImageProps,
-  "src" | "width" | "height" | "quality" | "sizes"
->;
+import { CONTENT_COLUMN_SIZES, DESKTOP_BREAKPOINT } from "@/lib/image-presets";
+import { galleryPicture } from "@/lib/sized-image";
 
 type ResponsivePictureProps = {
   alt: string;
   className?: string;
-  mobile: PictureSource;
-  desktop: PictureSource;
+  src: string;
+  desktopSrc?: string;
   preload?: boolean;
+  eager?: boolean;
 };
 
 export function ResponsivePicture({
   alt,
   className,
-  mobile,
-  desktop,
-  preload,
+  src,
+  desktopSrc,
+  preload = false,
+  eager = false,
 }: ResponsivePictureProps) {
-  const {
-    props: { srcSet: desktopSrcSet },
-  } = getImageProps({ ...desktop, alt });
-  const {
-    props: { ...mobileImg },
-  } = getImageProps({ ...mobile, alt });
+  const mobile = galleryPicture(src);
+  const desktop = galleryPicture(desktopSrc ?? src);
+  const loadImmediately = preload || eager;
 
   return (
     <picture>
-      <source
-        media={`(min-width: ${DESKTOP_BREAKPOINT})`}
-        srcSet={desktopSrcSet}
-      />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {desktopSrc ? (
+        <source
+          media={`(min-width: ${DESKTOP_BREAKPOINT})`}
+          srcSet={desktop.srcSet}
+          sizes={CONTENT_COLUMN_SIZES}
+        />
+      ) : null}
       <img
-        {...mobileImg}
+        src={mobile.src}
+        srcSet={desktopSrc ? mobile.srcSet : desktop.srcSet}
+        sizes={CONTENT_COLUMN_SIZES}
+        width={mobile.width}
+        height={mobile.height}
         alt={alt}
         className={className}
+        loading={loadImmediately ? "eager" : "lazy"}
         fetchPriority={preload ? "high" : undefined}
-        loading={preload ? "eager" : undefined}
+        decoding="async"
       />
     </picture>
   );

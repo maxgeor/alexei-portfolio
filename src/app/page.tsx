@@ -36,16 +36,18 @@ export default function HomePage() {
       <link
         rel="preload"
         as="image"
-        href={heroPreload.mobile.href}
+        href={heroPreload.mobile.src}
         imageSrcSet={heroPreload.mobile.srcSet}
+        imageSizes="calc(100vw - 40px)"
         media="(max-width: 47.99rem)"
         fetchPriority="high"
       />
       <link
         rel="preload"
         as="image"
-        href={heroPreload.desktop.href}
+        href={heroPreload.desktop.src}
         imageSrcSet={heroPreload.desktop.srcSet}
+        imageSizes="728px"
         media="(min-width: 48rem)"
         fetchPriority="high"
       />
