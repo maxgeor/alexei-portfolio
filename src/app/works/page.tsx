@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ImagePreload } from "@/components/ImagePreload";
 import { JsonLd } from "@/components/JsonLd";
 import { WorksGallery } from "@/components/WorksGallery";
 import { recentWorks } from "@/data/content";
@@ -31,13 +32,9 @@ export default function WorksPage() {
 
   return (
     <main className="site-shell space-y-5 pb-[20px]">
-      <link
-        rel="preload"
-        as="image"
-        href={worksPreload.src}
-        imageSrcSet={worksPreload.srcSet}
-        imageSizes="(max-width: 48rem) calc(100vw - 40px), 728px"
-        fetchPriority="high"
+      <ImagePreload
+        picture={worksPreload}
+        sizes="(max-width: 48rem) calc(100vw - 40px), 728px"
       />
       <JsonLd data={worksItemListJsonLd()} />
       <h1 className="sr-only">{title}</h1>

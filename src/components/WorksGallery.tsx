@@ -203,8 +203,8 @@ function Lightbox({
     ? lightboxPicture(lightboxImageFor(current).image)
     : null;
   const [readySrc, setReadySrc] = useState<string | null>(null);
-  const fullSrc = full?.src;
-  const fullSrcSet = full?.srcSet;
+  const fullSrc = full?.avif;
+  const fullSrcSet = full?.avifSrcSet;
   const fullReady = Boolean(fullSrc && readySrc === fullSrc);
 
   useEffect(() => {
@@ -292,17 +292,23 @@ function Lightbox({
           ←
         </button>
 
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={shown.src}
-          srcSet={shown.srcSet}
-          sizes={fullReady ? LIGHTBOX_SIZES : CONTENT_COLUMN_SIZES}
-          alt={current.alt}
-          width={shown.width}
-          height={shown.height}
-          className="pointer-events-none relative z-0 max-h-full max-w-full object-contain"
-          decoding="async"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            srcSet={shown.avifSrcSet}
+            sizes={fullReady ? LIGHTBOX_SIZES : CONTENT_COLUMN_SIZES}
+          />
+          <img
+            src={shown.src}
+            srcSet={shown.srcSet}
+            sizes={fullReady ? LIGHTBOX_SIZES : CONTENT_COLUMN_SIZES}
+            alt={current.alt}
+            width={shown.width}
+            height={shown.height}
+            className="pointer-events-none relative z-0 max-h-full max-w-full object-contain"
+            decoding="async"
+          />
+        </picture>
 
         <button
           type="button"
