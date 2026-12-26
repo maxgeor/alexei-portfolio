@@ -14,6 +14,11 @@ OUT = PUBLIC / "sized"
 MANIFEST = ROOT / "src" / "data" / "sized-images.ts"
 
 GALLERY_WIDTHS = (768, 1280, 1536)
+# This portrait installation photo is much taller than the column, and the
+# 1536px file is slow to load. Cap it at 1024px.
+GALLERY_WIDTH_OVERRIDES = {
+    "/works/exhibition-img-2901.jpg": (768, 1024),
+}
 LIGHTBOX_LONG_EDGES = (1280, 2048)
 PRESS_WIDTHS = (320, 640)
 THUMB_WIDTH = 144
@@ -158,7 +163,8 @@ def main() -> None:
         return manifest.setdefault(src, {})
 
     for src in GALLERY_SOURCES:
-        entry(src)["gallery"] = write_variants(src, "gallery", GALLERY_WIDTHS, "width")
+        widths = GALLERY_WIDTH_OVERRIDES.get(src, GALLERY_WIDTHS)
+        entry(src)["gallery"] = write_variants(src, "gallery", widths, "width")
 
     for src in LIGHTBOX_SOURCES:
         entry(src)["lightbox"] = write_variants(

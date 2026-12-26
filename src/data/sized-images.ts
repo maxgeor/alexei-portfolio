@@ -458,14 +458,9 @@ export const sizedImages: Record<string, SizedImage> = {
         "height": 1027
       },
       {
-        "src": "/sized/works/exhibition-img-2901-gallery-1280.webp",
-        "width": 1280,
-        "height": 1711
-      },
-      {
-        "src": "/sized/works/exhibition-img-2901-gallery-1536.webp",
-        "width": 1536,
-        "height": 2054
+        "src": "/sized/works/exhibition-img-2901-gallery-1024.webp",
+        "width": 1024,
+        "height": 1369
       }
     ]
   },

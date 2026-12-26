@@ -104,6 +104,7 @@ export function ExhibitionContent() {
                   }
                   src={item.image}
                   preload={section === exhibitionSections[0] && index === 0}
+                  eager={section === exhibitionSections[0] && index === 1}
                 />
                 {"caption" in item ? (
                   <figcaption className="m-0">
