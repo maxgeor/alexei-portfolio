@@ -171,7 +171,8 @@ function PressLinkItemComponent({ item }: { item: PressLinkItem }) {
               width={pressPicture(item.image).width}
               height={pressPicture(item.image).height}
               className="block h-auto w-full"
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
               decoding="async"
             />
           </div>
