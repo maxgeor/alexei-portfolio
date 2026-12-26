@@ -3,11 +3,6 @@
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { aboutCopy, aboutImage } from "@/data/content";
 import { useLanguage } from "@/components/LanguageProvider";
-import {
-  CONTENT_COLUMN_SIZES,
-  IMAGE_QUALITY_DESKTOP,
-  IMAGE_QUALITY_MOBILE,
-} from "@/lib/image-presets";
 
 export function AboutContent() {
   const { lang } = useLanguage();
@@ -38,20 +33,8 @@ export function AboutContent() {
       <ResponsivePicture
         alt={aboutImage.alt[lang]}
         className="mb-[4px] block h-auto w-full pt-[4px]"
-        mobile={{
-          src: aboutImage.image,
-          width: aboutImage.width,
-          height: aboutImage.height,
-          quality: IMAGE_QUALITY_MOBILE,
-          sizes: CONTENT_COLUMN_SIZES,
-        }}
-        desktop={{
-          src: aboutImage.image,
-          width: aboutImage.width,
-          height: aboutImage.height,
-          quality: IMAGE_QUALITY_DESKTOP,
-          sizes: CONTENT_COLUMN_SIZES,
-        }}
+        src={aboutImage.image}
+        preload
       />
       <p
         lang="en"

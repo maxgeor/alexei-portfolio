@@ -3,11 +3,6 @@
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { exhibitionSections } from "@/data/content";
 import { useLanguage } from "@/components/LanguageProvider";
-import {
-  CONTENT_COLUMN_SIZES,
-  IMAGE_QUALITY_DESKTOP,
-  IMAGE_QUALITY_MOBILE,
-} from "@/lib/image-presets";
 
 type ExhibitionSection = (typeof exhibitionSections)[number];
 type ExhibitionImage = ExhibitionSection["images"][number];
@@ -107,23 +102,9 @@ export function ExhibitionContent() {
                   className={
                     "caption" in item ? "mb-[4px] block w-full" : "block w-full"
                   }
-                  preload={
-                    section === exhibitionSections[0] && index === 0
-                  }
-                  mobile={{
-                    src: item.image,
-                    width: item.width,
-                    height: item.height,
-                    quality: IMAGE_QUALITY_MOBILE,
-                    sizes: CONTENT_COLUMN_SIZES,
-                  }}
-                  desktop={{
-                    src: item.image,
-                    width: item.width,
-                    height: item.height,
-                    quality: IMAGE_QUALITY_DESKTOP,
-                    sizes: CONTENT_COLUMN_SIZES,
-                  }}
+                  src={item.image}
+                  preload={section === exhibitionSections[0] && index === 0}
+                  eager={section === exhibitionSections[0] && index === 1}
                 />
                 {"caption" in item ? (
                   <figcaption className="m-0">

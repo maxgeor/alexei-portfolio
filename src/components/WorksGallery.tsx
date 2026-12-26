@@ -1,13 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import {
   CONTENT_COLUMN_SIZES,
-  IMAGE_QUALITY_DESKTOP,
-  IMAGE_QUALITY_MOBILE,
   LIGHTBOX_SIZES,
 } from "@/lib/image-presets";
+import {
+  galleryPicture,
+  lightboxPicture,
+  preloadPicture,
+} from "@/lib/sized-image";
 import {
   useCallback,
   useEffect,
@@ -196,11 +198,60 @@ function Lightbox({
     };
   }, [onClose, onPrev, onNext]);
 
-  if (!current) {
+  const gallery = current ? galleryPicture(current.image) : null;
+  const full = current
+    ? lightboxPicture(lightboxImageFor(current).image)
+    : null;
+  const [readySrc, setReadySrc] = useState<string | null>(null);
+  const fullSrc = full?.src;
+  const fullSrcSet = full?.srcSet;
+  const fullReady = Boolean(fullSrc && readySrc === fullSrc);
+
+  useEffect(() => {
+    if (!fullSrc || !fullSrcSet) {
+      return;
+    }
+
+    let cancelled = false;
+    const image = new window.Image();
+    image.sizes = LIGHTBOX_SIZES;
+    image.srcset = fullSrcSet;
+    image.src = fullSrc;
+
+    const markReady = () => {
+      if (!cancelled) {
+        setReadySrc(fullSrc);
+      }
+    };
+
+    image.decode().then(markReady).catch(markReady);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [fullSrc, fullSrcSet]);
+
+  useEffect(() => {
+    const count = images.length;
+    if (count === 0) {
+      return;
+    }
+
+    for (const offset of [-1, 0, 1]) {
+      const work = images[(index + offset + count) % count];
+      preloadPicture(galleryPicture(work.image), CONTENT_COLUMN_SIZES);
+      preloadPicture(
+        lightboxPicture(lightboxImageFor(work).image),
+        LIGHTBOX_SIZES,
+      );
+    }
+  }, [images, index]);
+
+  if (!current || !gallery || !full) {
     return null;
   }
 
-  const lightboxImage = lightboxImageFor(current);
+  const shown = fullReady ? full : gallery;
 
   return (
     <div
@@ -241,14 +292,16 @@ function Lightbox({
           ←
         </button>
 
-        <Image
-          src={lightboxImage.image}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={shown.src}
+          srcSet={shown.srcSet}
+          sizes={fullReady ? LIGHTBOX_SIZES : CONTENT_COLUMN_SIZES}
           alt={current.alt}
+          width={shown.width}
+          height={shown.height}
           className="pointer-events-none relative z-0 max-h-full max-w-full object-contain"
-          width={lightboxImage.width}
-          height={lightboxImage.height}
-          sizes={LIGHTBOX_SIZES}
-          quality={IMAGE_QUALITY_DESKTOP}
+          decoding="async"
         />
 
         <button
@@ -313,21 +366,9 @@ export function WorksGallery({ images }: { images: readonly Work[] }) {
               <ResponsivePicture
                 alt={work.alt}
                 className="block h-auto w-full"
+                src={work.image}
                 preload={index === 0}
-                mobile={{
-                  src: work.image,
-                  width: work.width,
-                  height: work.height,
-                  quality: IMAGE_QUALITY_MOBILE,
-                  sizes: CONTENT_COLUMN_SIZES,
-                }}
-                desktop={{
-                  src: work.lightbox?.image ?? work.image,
-                  width: work.lightbox?.width ?? work.width,
-                  height: work.lightbox?.height ?? work.height,
-                  quality: IMAGE_QUALITY_DESKTOP,
-                  sizes: CONTENT_COLUMN_SIZES,
-                }}
+                eager={index === 1}
               />
             </button>
             <ImageCaption

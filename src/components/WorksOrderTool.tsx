@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import { recentWorks, type Work } from "@/data/content";
+import { thumbPicture } from "@/lib/sized-image";
 
 const DRAG_INDEX_MIME = "application/x-work-index";
 
@@ -133,13 +133,15 @@ export function WorksOrderTool() {
             </button>
             <p className="m-0 w-[2ch] shrink-0 tabular-nums">{index + 1}.</p>
             <div className="w-[72px] shrink-0 leading-[0]">
-              <Image
-                src={work.image}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={thumbPicture(work.image).src}
                 alt=""
-                width={work.width}
-                height={work.height}
-                sizes="72px"
+                width={thumbPicture(work.image).width}
+                height={thumbPicture(work.image).height}
                 draggable={false}
+                loading="lazy"
+                decoding="async"
                 className="pointer-events-none block h-auto w-full select-none"
               />
             </div>
