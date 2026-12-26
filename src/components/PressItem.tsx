@@ -162,19 +162,25 @@ function PressLinkItemComponent({ item }: { item: PressLinkItem }) {
             {item.publication}
           </p>
           <div className="mt-[20px] max-w-[33ch] leading-[0]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={pressPicture(item.image).src}
-              srcSet={pressPicture(item.image).srcSet}
-              sizes={PRESS_IMAGE_SIZES}
-              alt={item.alt[lang]}
-              width={pressPicture(item.image).width}
-              height={pressPicture(item.image).height}
-              className="block h-auto w-full"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcSet={pressPicture(item.image).avifSrcSet}
+                sizes={PRESS_IMAGE_SIZES}
+              />
+              <img
+                src={pressPicture(item.image).src}
+                srcSet={pressPicture(item.image).srcSet}
+                sizes={PRESS_IMAGE_SIZES}
+                alt={item.alt[lang]}
+                width={pressPicture(item.image).width}
+                height={pressPicture(item.image).height}
+                className="block h-auto w-full"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
           </div>
           <div className="mt-[6px] max-w-[75ch] space-y-0 leading-[20px]">
             <p className="m-0">

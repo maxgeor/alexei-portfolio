@@ -25,12 +25,22 @@ export function ResponsivePicture({
   return (
     <picture>
       {desktopSrc ? (
-        <source
-          media={`(min-width: ${DESKTOP_BREAKPOINT})`}
-          srcSet={desktop.srcSet}
-          sizes={CONTENT_COLUMN_SIZES}
-        />
+        <>
+          <source
+            media={`(min-width: ${DESKTOP_BREAKPOINT})`}
+            type="image/avif"
+            srcSet={desktop.avifSrcSet}
+            sizes={CONTENT_COLUMN_SIZES}
+          />
+          <source
+            media={`(min-width: ${DESKTOP_BREAKPOINT})`}
+            type="image/webp"
+            srcSet={desktop.srcSet}
+            sizes={CONTENT_COLUMN_SIZES}
+          />
+        </>
       ) : null}
+      <source type="image/avif" srcSet={mobile.avifSrcSet} sizes={CONTENT_COLUMN_SIZES} />
       <img
         src={mobile.src}
         srcSet={desktopSrc ? mobile.srcSet : desktop.srcSet}

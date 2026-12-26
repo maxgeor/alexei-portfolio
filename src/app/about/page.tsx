@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AboutContent } from "@/components/AboutContent";
+import { ImagePreload } from "@/components/ImagePreload";
 import { JsonLd } from "@/components/JsonLd";
 import { aboutImage } from "@/data/content";
 import { aboutPreloadLinks } from "@/lib/home-preload";
@@ -33,13 +34,9 @@ export default function AboutPage() {
 
   return (
     <main className="site-shell space-y-5 pb-[20px]">
-      <link
-        rel="preload"
-        as="image"
-        href={aboutPreload.src}
-        imageSrcSet={aboutPreload.srcSet}
-        imageSizes="(max-width: 48rem) calc(100vw - 40px), 728px"
-        fetchPriority="high"
+      <ImagePreload
+        picture={aboutPreload}
+        sizes="(max-width: 48rem) calc(100vw - 40px), 728px"
       />
       <JsonLd data={aboutPageJsonLd()} />
       <h1 className="sr-only">{title}</h1>

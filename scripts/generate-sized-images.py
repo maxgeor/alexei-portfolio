@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write screen-sized WebP versions of the site images and a lookup module."""
+"""Write screen-sized AVIF and WebP versions of the site images."""
 
 from __future__ import annotations
 
@@ -8,21 +8,31 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+try:
+    import pillow_avif  # noqa: F401
+except ImportError as error:
+    raise SystemExit(
+        "Install pillow-avif-plugin before generating images: pip install pillow-avif-plugin"
+    ) from error
+
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 OUT = PUBLIC / "sized"
 MANIFEST = ROOT / "src" / "data" / "sized-images.ts"
 
-GALLERY_WIDTHS = (768, 1280, 1536)
-# This portrait installation photo is much taller than the column, and the
-# 1536px file is slow to load. Cap it at 1024px.
+# Widths follow the pixels phones and desktops actually paint:
+# 480 covers a 1x phone, 828 a 2x phone or 1x desktop column,
+# 1080 a 3x phone, 1536 a 2x desktop column.
+GALLERY_WIDTHS = (480, 640, 828, 1080, 1280, 1536)
+# Tall installation photo. 1280 is enough for a 2x desktop column and stays small as AVIF.
 GALLERY_WIDTH_OVERRIDES = {
-    "/works/exhibition-img-2901.jpg": (768, 1024),
+    "/works/exhibition-img-2901.jpg": (480, 640, 828, 1080, 1280),
 }
-LIGHTBOX_LONG_EDGES = (1280, 2048)
-PRESS_WIDTHS = (320, 640)
+LIGHTBOX_LONG_EDGES = (828, 1280, 2048)
+PRESS_WIDTHS = (320, 480, 640, 828)
 THUMB_WIDTH = 144
-WEBP_QUALITY = 85
+AVIF_QUALITY = 50
+WEBP_QUALITY = 70
 
 GALLERY_SOURCES = [
     "/home/hero.jpg",
@@ -94,12 +104,22 @@ def open_image(src: str) -> Image.Image:
     image = ImageOps.exif_transpose(Image.open(path))
     if image.mode not in ("RGB", "RGBA"):
         image = image.convert("RGBA" if "A" in image.getbands() else "RGB")
+    if image.mode == "RGBA":
+        background = Image.new("RGB", image.size, (255, 255, 255))
+        background.paste(image, mask=image.getchannel("A"))
+        image = background
+    elif image.mode != "RGB":
+        image = image.convert("RGB")
     return image
 
 
-def save_webp(image: Image.Image, dest: Path) -> None:
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    image.save(dest, "WEBP", quality=WEBP_QUALITY, method=6)
+def save_variants(image: Image.Image, dest_stem: Path) -> tuple[Path, Path]:
+    dest_stem.parent.mkdir(parents=True, exist_ok=True)
+    webp = Path(str(dest_stem) + ".webp")
+    avif = Path(str(dest_stem) + ".avif")
+    image.save(webp, "WEBP", quality=WEBP_QUALITY, method=6)
+    image.save(avif, "AVIF", quality=AVIF_QUALITY, speed=6)
+    return webp, avif
 
 
 def resize_width(image: Image.Image, width: int) -> Image.Image:
@@ -142,10 +162,15 @@ def write_variants(
         if key in seen:
             continue
         seen.add(key)
-        rel = f"/sized/{stem_for(src)}-{kind}-{target}.webp"
-        save_webp(resized, PUBLIC / rel.lstrip("/"))
+        rel = f"/sized/{stem_for(src)}-{kind}-{target}"
+        webp, avif = save_variants(resized, PUBLIC / rel.lstrip("/"))
         variants.append(
-            {"src": rel, "width": resized.width, "height": resized.height}
+            {
+                "src": "/" + str(webp.relative_to(PUBLIC)),
+                "avif": "/" + str(avif.relative_to(PUBLIC)),
+                "width": resized.width,
+                "height": resized.height,
+            }
         )
 
     return variants
@@ -165,14 +190,17 @@ def main() -> None:
     for src in GALLERY_SOURCES:
         widths = GALLERY_WIDTH_OVERRIDES.get(src, GALLERY_WIDTHS)
         entry(src)["gallery"] = write_variants(src, "gallery", widths, "width")
+        print(f"gallery {src}", flush=True)
 
     for src in LIGHTBOX_SOURCES:
         entry(src)["lightbox"] = write_variants(
             src, "lightbox", LIGHTBOX_LONG_EDGES, "long-edge"
         )
+        print(f"lightbox {src}", flush=True)
 
     for src in PRESS_SOURCES:
         entry(src)["press"] = write_variants(src, "press", PRESS_WIDTHS, "width")
+        print(f"press {src}", flush=True)
 
     for src in THUMB_SOURCES:
         thumbs = write_variants(src, "thumb", (THUMB_WIDTH,), "width")
@@ -181,6 +209,7 @@ def main() -> None:
     MANIFEST.write_text(
         "export type SizedVariant = {\n"
         "  src: string;\n"
+        "  avif: string;\n"
         "  width: number;\n"
         "  height: number;\n"
         "};\n\n"
@@ -196,7 +225,8 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    files = list(OUT.rglob("*.webp"))
+    files = list(OUT.rglob("*"))
+    files = [path for path in files if path.is_file()]
     total = sum(path.stat().st_size for path in files)
     print(f"wrote {len(files)} files, {total / 1024 / 1024:.1f} MB")
 

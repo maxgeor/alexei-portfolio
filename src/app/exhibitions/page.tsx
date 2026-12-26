@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ExhibitionContent } from "@/components/ExhibitionContent";
+import { ImagePreload } from "@/components/ImagePreload";
 import { JsonLd } from "@/components/JsonLd";
 import { exhibitionPreloadLinks } from "@/lib/home-preload";
 import { pageDescriptions, siteConfig } from "@/lib/site";
@@ -30,13 +31,9 @@ export default function ExhibitionsPage() {
 
   return (
     <main className="site-shell pb-[20px] text-pretty">
-      <link
-        rel="preload"
-        as="image"
-        href={exhibitionPreload.src}
-        imageSrcSet={exhibitionPreload.srcSet}
-        imageSizes="(max-width: 48rem) calc(100vw - 40px), 728px"
-        fetchPriority="high"
+      <ImagePreload
+        picture={exhibitionPreload}
+        sizes="(max-width: 48rem) calc(100vw - 40px), 728px"
       />
       <JsonLd data={exhibitionJsonLd()} />
       <h1 className="sr-only">{title}</h1>

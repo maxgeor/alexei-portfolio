@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ImagePreload } from "@/components/ImagePreload";
 import { JsonLd } from "@/components/JsonLd";
 import { PressItem } from "@/components/PressItem";
 import { pressItems } from "@/data/content";
@@ -34,14 +35,7 @@ export default function PressPage() {
   return (
     <main className="pb-[20px] text-pretty">
       {pressPreload ? (
-        <link
-          rel="preload"
-          as="image"
-          href={pressPreload.src}
-          imageSrcSet={pressPreload.srcSet}
-          imageSizes={PRESS_IMAGE_SIZES}
-          fetchPriority="high"
-        />
+        <ImagePreload picture={pressPreload} sizes={PRESS_IMAGE_SIZES} />
       ) : null}
       <JsonLd data={pressJsonLd()} />
       <h1 className="sr-only">{title}</h1>
