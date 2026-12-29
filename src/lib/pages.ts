@@ -5,7 +5,11 @@ import {
   pressItems,
   recentWorks,
 } from "@/data/content";
-import { CONTENT_COLUMN_SIZES, PRESS_IMAGE_SIZES } from "@/lib/image-presets";
+import {
+  CONTENT_COLUMN_SIZES,
+  HOME_IMAGE_SIZES,
+  PRESS_IMAGE_SIZES,
+} from "@/lib/image-presets";
 import { siteConfig } from "@/lib/site";
 import {
   galleryPicture,
@@ -24,6 +28,12 @@ const column = (src: string): LeadImage => ({
   sizes: CONTENT_COLUMN_SIZES,
 });
 
+const home = (src: string, media: string): LeadImage => ({
+  picture: galleryPicture(src),
+  sizes: HOME_IMAGE_SIZES,
+  media,
+});
+
 const pressLink = pressItems.find((item) => item.type === "link");
 
 /** Title and first visible images of every page the menu can switch to. */
@@ -31,11 +41,8 @@ export const pages = {
   "/": {
     title: siteConfig.name,
     images: [
-      {
-        ...column(homeImage.mobile.image),
-        media: "(max-width: 47.99rem)",
-      },
-      { ...column(homeImage.desktop.image), media: "(min-width: 48rem)" },
+      home(homeImage.mobile.image, "(max-width: 47.99rem)"),
+      home(homeImage.desktop.image, "(min-width: 48rem)"),
     ],
   },
   "/works": {
