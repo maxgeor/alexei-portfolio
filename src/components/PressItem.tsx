@@ -173,7 +173,7 @@ function PressLinkItemComponent({ item }: { item: PressLinkItem }) {
               className="block h-auto w-full"
               loading="eager"
               fetchPriority="high"
-              decoding="async"
+              decoding="sync"
             />
           </div>
           <div className="mt-[6px] max-w-[75ch] space-y-0 leading-[20px]">

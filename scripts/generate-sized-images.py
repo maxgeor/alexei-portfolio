@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -102,6 +103,12 @@ def save_webp(image: Image.Image, dest: Path) -> None:
     image.save(dest, "WEBP", quality=WEBP_QUALITY, method=6)
 
 
+def versioned(rel: str) -> str:
+    """Add a content hash, so browsers can cache the file forever."""
+    digest = hashlib.sha256((PUBLIC / rel.lstrip("/")).read_bytes()).hexdigest()
+    return f"{rel}?v={digest[:8]}"
+
+
 def resize_width(image: Image.Image, width: int) -> Image.Image:
     if image.width <= width:
         return image.copy()
@@ -145,7 +152,11 @@ def write_variants(
         rel = f"/sized/{stem_for(src)}-{kind}-{target}.webp"
         save_webp(resized, PUBLIC / rel.lstrip("/"))
         variants.append(
-            {"src": rel, "width": resized.width, "height": resized.height}
+            {
+                "src": versioned(rel),
+                "width": resized.width,
+                "height": resized.height,
+            }
         )
 
     return variants

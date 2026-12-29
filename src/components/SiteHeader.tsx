@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { PageLink } from "@/components/PageLink";
 import { useLanguage } from "@/components/LanguageProvider";
 import { ui } from "@/data/content";
 
@@ -108,13 +108,13 @@ export function SiteHeader() {
     <>
       <header>
         <div className="site-shell flex items-center justify-between pt-[20px] pb-5">
-          <Link
+          <PageLink
             href="/"
             className={titleClassName}
             aria-label="Alexei Kolakis-Landon — Home"
           >
             <SiteTitle />
-          </Link>
+          </PageLink>
           {/* Reserves the same space as the fixed menu button */}
           <span className="invisible w-7 shrink-0" aria-hidden>
             <MenuIcon open={false} />
@@ -153,7 +153,7 @@ export function SiteHeader() {
             className="flex w-full flex-1 flex-col items-stretch justify-center gap-5 p-[20px]"
           >
             {links.map((link) => (
-              <Link
+              <PageLink
                 key={link.href}
                 href={link.href}
                 onClick={() => {
@@ -164,7 +164,7 @@ export function SiteHeader() {
                 className="nav-link w-full justify-center tracking-tight"
               >
                 {ui[link.labelKey][lang]}
-              </Link>
+              </PageLink>
             ))}
           </nav>
           <div className="flex justify-center p-[20px]">
