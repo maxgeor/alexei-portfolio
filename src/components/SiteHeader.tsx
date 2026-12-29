@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { ui } from "@/data/content";
@@ -13,6 +13,32 @@ const links = [
   { href: "/press", labelKey: "press" },
   { href: "/contact", labelKey: "contact" },
 ] as const;
+
+/**
+ * The menu links only mount when the menu opens, so Next.js can't prefetch them
+ * before then. Fetch every page once the current one has finished loading, so
+ * a click never waits on the network.
+ */
+function usePrefetchPages() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const prefetchPages = () => {
+      router.prefetch("/");
+      for (const link of links) {
+        router.prefetch(link.href);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      prefetchPages();
+      return;
+    }
+
+    window.addEventListener("load", prefetchPages, { once: true });
+    return () => window.removeEventListener("load", prefetchPages);
+  }, [router]);
+}
 
 function MenuIcon({ open }: { open: boolean }) {
   if (open) {
@@ -78,6 +104,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { lang } = useLanguage();
   const [open, setOpen] = useState(false);
+  usePrefetchPages();
 
   useEffect(() => {
     setOpen(false);
