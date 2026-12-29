@@ -6,6 +6,7 @@ type ResponsivePictureProps = {
   className?: string;
   src: string;
   desktopSrc?: string;
+  sizes?: string;
   preload?: boolean;
   eager?: boolean;
 };
@@ -15,6 +16,7 @@ export function ResponsivePicture({
   className,
   src,
   desktopSrc,
+  sizes = CONTENT_COLUMN_SIZES,
   preload = false,
   eager = false,
 }: ResponsivePictureProps) {
@@ -25,16 +27,29 @@ export function ResponsivePicture({
   return (
     <picture>
       {desktopSrc ? (
-        <source
-          media={`(min-width: ${DESKTOP_BREAKPOINT})`}
-          srcSet={desktop.srcSet}
-          sizes={CONTENT_COLUMN_SIZES}
-        />
+        <>
+          {desktop.avifSrcSet ? (
+            <source
+              media={`(min-width: ${DESKTOP_BREAKPOINT})`}
+              type="image/avif"
+              srcSet={desktop.avifSrcSet}
+              sizes={sizes}
+            />
+          ) : null}
+          <source
+            media={`(min-width: ${DESKTOP_BREAKPOINT})`}
+            srcSet={desktop.srcSet}
+            sizes={sizes}
+          />
+        </>
+      ) : null}
+      {mobile.avifSrcSet ? (
+        <source type="image/avif" srcSet={mobile.avifSrcSet} sizes={sizes} />
       ) : null}
       <img
         src={mobile.src}
         srcSet={desktopSrc ? mobile.srcSet : desktop.srcSet}
-        sizes={CONTENT_COLUMN_SIZES}
+        sizes={sizes}
         width={mobile.width}
         height={mobile.height}
         alt={alt}

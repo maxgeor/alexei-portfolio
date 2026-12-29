@@ -14,7 +14,8 @@ PUBLIC = ROOT / "public"
 OUT = PUBLIC / "sized"
 MANIFEST = ROOT / "src" / "data" / "sized-images.ts"
 
-GALLERY_WIDTHS = (768, 1280, 1536)
+PHONE_WIDTH = 1080  # Fits a 3x phone.
+GALLERY_WIDTHS = (768, PHONE_WIDTH, 1280, 1536)
 # This portrait installation photo is much taller than the column, and the
 # 1536px file is slow to load. Cap it at 1024px.
 GALLERY_WIDTH_OVERRIDES = {
@@ -24,6 +25,11 @@ LIGHTBOX_LONG_EDGES = (1280, 2048)
 PRESS_WIDTHS = (320, 640)
 THUMB_WIDTH = 144
 WEBP_QUALITY = 85
+# Matches WebP 85 on these photos. Lower settings smear the paint texture.
+AVIF_QUALITY = 70
+
+# The home images are the largest thing on a first visit, so they get AVIF too.
+AVIF_GALLERY_SOURCES = {"/home/hero.jpg", "/works/IMG_2321.jpg"}
 
 GALLERY_SOURCES = [
     "/home/hero.jpg",
@@ -103,6 +109,11 @@ def save_webp(image: Image.Image, dest: Path) -> None:
     image.save(dest, "WEBP", quality=WEBP_QUALITY, method=6)
 
 
+def save_avif(image: Image.Image, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    image.save(dest, "AVIF", quality=AVIF_QUALITY, speed=4)
+
+
 def versioned(rel: str) -> str:
     """Add a content hash, so browsers can cache the file forever."""
     digest = hashlib.sha256((PUBLIC / rel.lstrip("/")).read_bytes()).hexdigest()
@@ -134,6 +145,7 @@ def write_variants(
     kind: str,
     targets: tuple[int, ...],
     mode: str,
+    extension: str = "webp",
 ) -> list[dict[str, int | str]]:
     image = open_image(src)
     variants: list[dict[str, int | str]] = []
@@ -145,12 +157,16 @@ def write_variants(
             if mode == "width"
             else resize_long_edge(image, target)
         )
+        if target == PHONE_WIDTH and resized.width < target:
+            # The source is smaller than this; the next size up already covers it.
+            continue
         key = (resized.width, resized.height)
         if key in seen:
             continue
         seen.add(key)
-        rel = f"/sized/{stem_for(src)}-{kind}-{target}.webp"
-        save_webp(resized, PUBLIC / rel.lstrip("/"))
+        rel = f"/sized/{stem_for(src)}-{kind}-{target}.{extension}"
+        save = save_avif if extension == "avif" else save_webp
+        save(resized, PUBLIC / rel.lstrip("/"))
         variants.append(
             {
                 "src": versioned(rel),
@@ -176,6 +192,10 @@ def main() -> None:
     for src in GALLERY_SOURCES:
         widths = GALLERY_WIDTH_OVERRIDES.get(src, GALLERY_WIDTHS)
         entry(src)["gallery"] = write_variants(src, "gallery", widths, "width")
+        if src in AVIF_GALLERY_SOURCES:
+            entry(src)["galleryAvif"] = write_variants(
+                src, "gallery", widths, "width", "avif"
+            )
 
     for src in LIGHTBOX_SOURCES:
         entry(src)["lightbox"] = write_variants(
@@ -197,6 +217,7 @@ def main() -> None:
         "};\n\n"
         "export type SizedImage = {\n"
         "  gallery?: readonly SizedVariant[];\n"
+        "  galleryAvif?: readonly SizedVariant[];\n"
         "  lightbox?: readonly SizedVariant[];\n"
         "  press?: readonly SizedVariant[];\n"
         "  thumb?: SizedVariant;\n"
@@ -207,7 +228,7 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    files = list(OUT.rglob("*.webp"))
+    files = [path for path in OUT.rglob("*") if path.is_file()]
     total = sum(path.stat().st_size for path in files)
     print(f"wrote {len(files)} files, {total / 1024 / 1024:.1f} MB")
 

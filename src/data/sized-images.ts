@@ -6,6 +6,7 @@ export type SizedVariant = {
 
 export type SizedImage = {
   gallery?: readonly SizedVariant[];
+  galleryAvif?: readonly SizedVariant[];
   lightbox?: readonly SizedVariant[];
   press?: readonly SizedVariant[];
   thumb?: SizedVariant;
@@ -20,12 +21,39 @@ export const sizedImages: Record<string, SizedImage> = {
         "height": 1024
       },
       {
+        "src": "/sized/home/hero-gallery-1080.webp?v=4c6789af",
+        "width": 1080,
+        "height": 1440
+      },
+      {
         "src": "/sized/home/hero-gallery-1280.webp?v=d99fc416",
         "width": 1280,
         "height": 1707
       },
       {
         "src": "/sized/home/hero-gallery-1536.webp?v=7e7b1815",
+        "width": 1400,
+        "height": 1867
+      }
+    ],
+    "galleryAvif": [
+      {
+        "src": "/sized/home/hero-gallery-768.avif?v=eee68989",
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "src": "/sized/home/hero-gallery-1080.avif?v=2ff7d2ae",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "src": "/sized/home/hero-gallery-1280.avif?v=95d60cc4",
+        "width": 1280,
+        "height": 1707
+      },
+      {
+        "src": "/sized/home/hero-gallery-1536.avif?v=ce7878ef",
         "width": 1400,
         "height": 1867
       }
@@ -39,12 +67,39 @@ export const sizedImages: Record<string, SizedImage> = {
         "height": 1024
       },
       {
+        "src": "/sized/works/IMG_2321-gallery-1080.webp?v=2eb63d17",
+        "width": 1080,
+        "height": 1440
+      },
+      {
         "src": "/sized/works/IMG_2321-gallery-1280.webp?v=3976a0e7",
         "width": 1280,
         "height": 1707
       },
       {
         "src": "/sized/works/IMG_2321-gallery-1536.webp?v=69cd9fb6",
+        "width": 1536,
+        "height": 2048
+      }
+    ],
+    "galleryAvif": [
+      {
+        "src": "/sized/works/IMG_2321-gallery-768.avif?v=5c9269dc",
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "src": "/sized/works/IMG_2321-gallery-1080.avif?v=997d2be9",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "src": "/sized/works/IMG_2321-gallery-1280.avif?v=c99e9bcb",
+        "width": 1280,
+        "height": 1707
+      },
+      {
+        "src": "/sized/works/IMG_2321-gallery-1536.avif?v=9110b794",
         "width": 1536,
         "height": 2048
       }
@@ -394,6 +449,11 @@ export const sizedImages: Record<string, SizedImage> = {
         "height": 550
       },
       {
+        "src": "/sized/works/IMG_7396-gallery-1080.webp?v=6174f1f4",
+        "width": 1080,
+        "height": 773
+      },
+      {
         "src": "/sized/works/IMG_7396-gallery-1280.webp?v=c77fbe5e",
         "width": 1280,
         "height": 916
@@ -442,6 +502,11 @@ export const sizedImages: Record<string, SizedImage> = {
         "src": "/sized/works/exhibition-installation-gallery-768.webp?v=b97b1007",
         "width": 768,
         "height": 512
+      },
+      {
+        "src": "/sized/works/exhibition-installation-gallery-1080.webp?v=6d819d5a",
+        "width": 1080,
+        "height": 720
       },
       {
         "src": "/sized/works/exhibition-installation-gallery-1280.webp?v=c8980a90",

@@ -11,8 +11,10 @@ export function LeadImagePreload({ path }: { path: PagePath }) {
         key={image.picture.src}
         rel="preload"
         as="image"
-        href={image.picture.src}
-        imageSrcSet={image.picture.srcSet}
+        type={image.picture.avifSrcSet ? "image/avif" : undefined}
+        // With AVIF, no plain `href`, which would point at the WebP file.
+        href={image.picture.avifSrcSet ? undefined : image.picture.src}
+        imageSrcSet={image.picture.avifSrcSet ?? image.picture.srcSet}
         imageSizes={image.sizes}
         media={image.media}
         fetchPriority="high"
@@ -33,6 +35,7 @@ export function OtherPagesPreload({ current }: { current: PagePath }) {
       pages[path].images.map((image: LeadImage, index) => ({
         src: image.picture.src,
         srcset: image.picture.srcSet,
+        avif: image.picture.avifSrcSet,
         sizes: image.sizes,
         media: image.media,
         // Second images are usually below the fold, so they go last.
@@ -40,11 +43,17 @@ export function OtherPagesPreload({ current }: { current: PagePath }) {
       })),
     )
     .sort((a, b) => a.rank - b.rank)
-    .map(({ src, srcset, sizes, media }) => ({ src, srcset, sizes, media }));
+    .map(({ src, srcset, avif, sizes, media }) => ({
+      src,
+      srcset,
+      avif,
+      sizes,
+      media,
+    }));
 
   const script = `(function(list){
 var lead=document.querySelector("main img");
-function load(){window.__pageImages=list.filter(function(i){return !i.media||matchMedia(i.media).matches}).map(function(i){var m=new Image();m.fetchPriority="low";m.sizes=i.sizes;m.srcset=i.srcset;m.src=i.src;return m})}
+function load(){window.__pageImages=list.filter(function(i){return !i.media||matchMedia(i.media).matches}).map(function(i){var m=new Image();if(i.avif){var p=document.createElement("picture"),s=document.createElement("source");s.type="image/avif";s.sizes=i.sizes;s.srcset=i.avif;p.append(s,m)}m.fetchPriority="low";m.sizes=i.sizes;m.srcset=i.srcset;m.src=i.src;return m})}
 if(!lead||lead.complete)load();else{lead.addEventListener("load",load,{once:true});lead.addEventListener("error",load,{once:true})}
 })(${JSON.stringify(others).replace(/</g, "\\u003c")})`;
 

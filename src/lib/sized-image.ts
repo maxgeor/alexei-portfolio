@@ -3,9 +3,15 @@ import { sizedImages, type SizedVariant } from "@/data/sized-images";
 export type PictureSources = {
   src: string;
   srcSet: string;
+  /** Smaller AVIF version, for browsers that support it. */
+  avifSrcSet?: string;
   width: number;
   height: number;
 };
+
+function srcSetFrom(variants: readonly SizedVariant[]) {
+  return variants.map((variant) => `${variant.src} ${variant.width}w`).join(", ");
+}
 
 function pictureFrom(
   variants: readonly SizedVariant[] | undefined,
@@ -18,16 +24,18 @@ function pictureFrom(
   const largest = variants[variants.length - 1];
   return {
     src: variants[0].src,
-    srcSet: variants
-      .map((variant) => `${variant.src} ${variant.width}w`)
-      .join(", "),
+    srcSet: srcSetFrom(variants),
     width: largest.width,
     height: largest.height,
   };
 }
 
 export function galleryPicture(src: string): PictureSources {
-  return pictureFrom(sizedImages[src]?.gallery, src);
+  const avif = sizedImages[src]?.galleryAvif;
+  return {
+    ...pictureFrom(sizedImages[src]?.gallery, src),
+    avifSrcSet: avif && srcSetFrom(avif),
+  };
 }
 
 export function lightboxPicture(src: string): PictureSources {
