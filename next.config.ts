@@ -4,8 +4,6 @@ const nextConfig: NextConfig = {
   experimental: {
     // The stylesheet is small, so ship it in the HTML and save a round trip.
     inlineCss: true,
-    // Every page is static: keep prefetched pages for a day instead of 5 minutes.
-    staleTimes: { static: 86400 },
   },
   async headers() {
     return [

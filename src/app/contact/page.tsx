@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { ContactContent } from "@/components/ContactContent";
 import { JsonLd } from "@/components/JsonLd";
+import {
+  LeadImagePreload,
+  OtherPagesPreload,
+} from "@/components/PageImagePreloads";
+import { PageView } from "@/components/PageView";
 import { pageDescriptions, siteConfig } from "@/lib/site";
 import { contactPageJsonLd } from "@/lib/structured-data";
 
@@ -26,10 +30,11 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="site-shell space-y-5 pb-[20px]">
+    <>
+      <LeadImagePreload path="/contact" />
       <JsonLd data={contactPageJsonLd()} />
-      <h1 className="sr-only">{title}</h1>
-      <ContactContent />
-    </main>
+      <PageView initial="/contact" />
+      <OtherPagesPreload current="/contact" />
+    </>
   );
 }

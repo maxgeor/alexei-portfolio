@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { AboutContent } from "@/components/AboutContent";
 import { JsonLd } from "@/components/JsonLd";
-import { aboutImage } from "@/data/content";
-import { aboutPreloadLinks } from "@/lib/home-preload";
+import {
+  LeadImagePreload,
+  OtherPagesPreload,
+} from "@/components/PageImagePreloads";
+import { PageView } from "@/components/PageView";
 import { pageDescriptions, siteConfig } from "@/lib/site";
 import { aboutPageJsonLd } from "@/lib/structured-data";
 
@@ -29,21 +31,12 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  const aboutPreload = aboutPreloadLinks(aboutImage.image);
-
   return (
-    <main className="site-shell space-y-5 pb-[20px]">
-      <link
-        rel="preload"
-        as="image"
-        href={aboutPreload.src}
-        imageSrcSet={aboutPreload.srcSet}
-        imageSizes="(max-width: 48rem) calc(100vw - 40px), 728px"
-        fetchPriority="high"
-      />
+    <>
+      <LeadImagePreload path="/about" />
       <JsonLd data={aboutPageJsonLd()} />
-      <h1 className="sr-only">{title}</h1>
-      <AboutContent />
-    </main>
+      <PageView initial="/about" />
+      <OtherPagesPreload current="/about" />
+    </>
   );
 }

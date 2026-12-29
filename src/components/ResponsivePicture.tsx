@@ -41,7 +41,7 @@ export function ResponsivePicture({
         className={className}
         loading={loadImmediately ? "eager" : "lazy"}
         fetchPriority={preload ? "high" : undefined}
-        decoding="async"
+        decoding={loadImmediately ? "sync" : "async"}
       />
     </picture>
   );
